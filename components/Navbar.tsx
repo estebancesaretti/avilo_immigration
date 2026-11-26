@@ -149,7 +149,6 @@ export default function Navbar() {
   // Absolute paths so the links also work from pages other than the homepage
   const links = [
     { href: '/#services', label: t('services') },
-    { href: '/sworn-translations', label: t('swornTranslations') },
     { href: '/#contact', label: t('contact') },
   ]
 

@@ -12,6 +12,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // The sworn translations service moved to its own site. `:path*` also
+  // matches the bare page, so each rule covers the page and every subpath.
+  async redirects() {
+    return [
+      { source: '/sworn-translations/:path*', destination: 'https://translategoed.com/en', permanent: true },
+      { source: '/en/sworn-translations/:path*', destination: 'https://translategoed.com/en', permanent: true },
+      { source: '/nl/sworn-translations/:path*', destination: 'https://translategoed.com/', permanent: true },
+      { source: '/fr/sworn-translations/:path*', destination: 'https://translategoed.com/fr', permanent: true },
+      { source: '/es/sworn-translations/:path*', destination: 'https://translategoed.com/es', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { CheckCircle } from 'lucide-react'
 import { PhoneInput } from 'react-international-phone'
@@ -8,42 +8,11 @@ import 'react-international-phone/style.css'
 import Select from 'react-select'
 import Container from '@/components/Container'
 import { inputStyle, labelStyle, phoneInputProps, selectStyles } from '@/components/formStyles'
-
-const COUNTRIES = [
-  'Afghanistan', 'Albania', 'Algeria', 'Angola', 'Argentina', 'Bangladesh',
-  'Belgium', 'Bolivia', 'Bosnia and Herzegovina', 'Brazil', 'Cameroon',
-  'China', 'Colombia', 'Congo (DRC)', 'Côte d\'Ivoire', 'Ecuador', 'Egypt',
-  'Ethiopia', 'France', 'Germany', 'Ghana', 'Guinea', 'Haiti', 'India',
-  'Indonesia', 'Iraq', 'Italy', 'Jordan', 'Kazakhstan', 'Kenya', 'Kosovo',
-  'Lebanon', 'Luxembourg', 'Mali', 'Mauritania', 'Mexico', 'Morocco',
-  'Mozambique', 'Netherlands', 'Nigeria', 'Pakistan', 'Palestine',
-  'Peru', 'Philippines', 'Poland', 'Portugal', 'Romania', 'Russia',
-  'Senegal', 'Somalia', 'South Africa', 'Spain', 'Sudan', 'Syria',
-  'Thailand', 'Tunisia', 'Turkey', 'Ukraine', 'United Kingdom',
-  'United States', 'Venezuela', 'Vietnam', 'Yemen', 'Other',
-]
+import { COUNTRIES, DESTINATIONS, HONEYPOT_FIELD, SERVICES } from '@/lib/contact'
 
 const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ value: c, label: c }))
-
-const DESTINATION_OPTIONS = [
-  'Belgium',
-  'Netherlands',
-  'Luxembourg',
-  'France',
-  'Other EU country',
-].map((c) => ({ value: c, label: c }))
-
-const SERVICE_OPTIONS = [
-  'Residence permits',
-  'Family reunification',
-  'Integration support',
-  'Asylum support',
-  'Sworn translations',
-  'Work permits',
-  'Student visas',
-  'Appeals',
-  'Other / Not sure yet',
-].map((s) => ({ value: s, label: s }))
+const DESTINATION_OPTIONS = DESTINATIONS.map((c) => ({ value: c, label: c }))
+const SERVICE_OPTIONS = SERVICES.map((s) => ({ value: s, label: s }))
 
 type FormState = {
   fullName: string
@@ -69,11 +38,13 @@ const initial: FormState = {
 
 export default function Contact() {
   const t = useTranslations('contact')
+  const locale = useLocale()
   const [form, setForm] = useState<FormState>(initial)
   const [consent, setConsent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
+  const [honeypot, setHoneypot] = useState('')
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -97,7 +68,7 @@ export default function Contact() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, consent }),
+        body: JSON.stringify({ ...form, consent, locale, [HONEYPOT_FIELD]: honeypot }),
       })
       if (res.ok) {
         setSubmitted(true)
@@ -237,6 +208,12 @@ export default function Contact() {
                   <div>
                     <label htmlFor="message" style={labelStyle}>{t('labelMessage')}</label>
                     <textarea id="message" name="message" required rows={4} placeholder={t('placeholderMessage')} value={form.message} onChange={handleChange} style={{ ...inputStyle, resize: 'vertical' }} />
+                  </div>
+
+                  {/* Honeypot: off-screen and skipped by keyboard and screen readers; only bots fill it */}
+                  <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}>
+                    <label htmlFor={HONEYPOT_FIELD}>Website</label>
+                    <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
                   </div>
 
                   {/* Consent (required) */}

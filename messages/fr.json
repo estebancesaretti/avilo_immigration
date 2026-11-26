@@ -8,8 +8,7 @@
     "services": "Services",
     "about": "À propos",
     "contact": "Contact",
-    "cta": "Réserver une consultation",
-    "swornTranslations": "Traductions jurées"
+    "cta": "Réserver une consultation"
   },
   "hero": {
     "headline": "Experts en immigration au Benelux et en France.",
@@ -35,11 +34,6 @@
     "card3": {
       "title": "Intégration et Installation",
       "description": "Soutien linguistique et cours d'intégration civique pour vous aider à construire une vie stable."
-    },
-    "card5": {
-      "title": "Traductions jurées",
-      "description": "Traductions certifiées d'actes d'état civil, de jugements et d'actes notariés, en néerlandais, français, anglais et espagnol.",
-      "link": "Voir les traductions jurées"
     }
   },
   "whereWeOperate": {
@@ -95,166 +89,6 @@
     },
     "copyright": "© 2025 Avilo Immigration",
     "legal": "Avilo est un nom commercial de Chiltepin BV · Einde Were 274 bus 302, 9000 Gand · BE 1007.754.576"
-  },
-  "swornTranslations": {
-    "meta": {
-      "title": "Traductions jurées | Avilo",
-      "description": "Traductions jurées d'actes d'état civil, de jugements et d'actes notariés entre le néerlandais, le français, l'anglais et l'espagnol, par une traductrice jurée inscrite en Belgique."
-    },
-    "languages": {
-      "en": "Anglais",
-      "nl": "Néerlandais",
-      "es": "Espagnol",
-      "fr": "Français"
-    },
-    "hero": {
-      "title": "Traductions jurées de documents officiels",
-      "sub": "Actes d'état civil, jugements et actes notariés, certifiés et prêts à être déposés.",
-      "ctaQuote": "Demander un devis",
-      "ctaPricing": "Voir les tarifs",
-      "facts": "À partir de 90 € · 2 à 3 jours ouvrables · PDF signé"
-    },
-    "translator": {
-      "role": "Traductrice jurée, Gand",
-      "combinations": "Toutes les combinaisons entre",
-      "registerLink": "Consulter le registre officiel",
-      "photoAlt": "Elouise Verheyen, traductrice jurée"
-    },
-    "documents": {
-      "title": "Documents que nous traduisons",
-      "civilStatus": {
-        "title": "État civil",
-        "items": "Actes de naissance, de mariage et de divorce, Libro de Familia espagnol, extraits du registre de la population, certificats de nationalité et de résidence"
-      },
-      "courtJudgment": {
-        "title": "Jugements",
-        "items": "Divorce, garde, autorité parentale"
-      },
-      "notarialDeed": {
-        "title": "Actes notariés",
-        "items": "Acceptation de succession, contrats de mariage"
-      },
-      "administrativeDecision": {
-        "title": "Décisions administratives",
-        "items": "Par exemple, des décisions en matière de prestations sociales"
-      },
-      "police": {
-        "title": "Documents de police et de justice pénale",
-        "items": "Y compris les décisions d'enquête européennes"
-      },
-      "other": {
-        "title": "Autre document"
-      },
-      "uses": "Utilisations fréquentes : regroupement familial, titres de séjour, demandes de nationalité, enregistrement d'un mariage et reconnaissance de jugements étrangers."
-    },
-    "sworn": {
-      "title": "Ce qui fait une traduction jurée",
-      "fidelity": "Fidélité totale : rien n'est ajouté, omis ni corrigé. Les cachets, sceaux, signatures et codes QR sont décrits entre crochets là où ils apparaissent.",
-      "certification": "Chaque page porte la mention « Voor eensluidende vertaling ». La dernière page comporte la formule de certification, la signature et le numéro VTI.",
-      "delivery": "Livrée en PDF avec une signature électronique qualifiée, ainsi qu'un exemplaire signé à la main si nécessaire.",
-      "animationDescription": "Traductions jurées entre le néerlandais, le français, l'anglais et l'espagnol"
-    },
-    "steps": {
-      "title": "Comment ça marche",
-      "step1": "Envoyez une copie scannée de votre document.",
-      "step2": "Recevez un devis dans les deux jours ouvrables.",
-      "step3": "Payez un acompte de 50 %.",
-      "step4": "La traduction est réalisée et certifiée.",
-      "step5": "Recevez le PDF signé et payez le solde."
-    },
-    "pricing": {
-      "title": "Tarifs",
-      "price": "0,18 €",
-      "unit": "par mot, TVA comprise",
-      "minimum": "Minimum 90 € pour les documents standard, 115 € pour les documents complexes (TVA comprise).",
-      "factors": "Le prix final dépend du nombre de mots, de la mise en page, du nombre de cachets, de la qualité du scan et de la terminologie. Vous recevez un devis exact une fois que nous avons vu le document.",
-      "turnaroundTitle": "Délai",
-      "turnaround": "2 à 3 jours ouvrables pour les documents courts. Les projets plus longs sont planifiés avec vous."
-    },
-    "faq": {
-      "title": "Questions fréquentes",
-      "original": {
-        "q": "Dois-je envoyer l'original ?",
-        "a": "Une copie scannée ou une photo nette suffit pour établir le devis et traduire. Si l'autorité a besoin de l'exemplaire signé à la main, nous l'envoyons par la poste ou le remettons en main propre."
-      },
-      "acceptance": {
-        "q": "L'autorité acceptera-t-elle la traduction ?",
-        "a": "Les autorités belges acceptent les traductions d'un traducteur juré inscrit en Belgique. Dans d'autres pays, chaque autorité fixe ses propres règles : renseignez-vous auprès du service destinataire avant de commander."
-      },
-      "belgianDutch": {
-        "q": "Le néerlandais convient-il aux autorités belges ?",
-        "a": "Oui. Les traductions utilisent la terminologie juridique belge, celle avec laquelle travaillent les communes, les tribunaux et l'Office des étrangers."
-      },
-      "apostille": {
-        "q": "Ai-je aussi besoin d'une apostille ou d'une légalisation du document original ?",
-        "a": "La plupart des documents officiels portent déjà une apostille ou une légalisation du pays qui les a délivrés. Si ce n'est pas le cas du vôtre et que l'autorité destinataire l'exige, vous devez l'obtenir dans ce pays avant de commander la traduction. Nous ne prenons pas en charge cette démarche."
-      },
-      "payment": {
-        "q": "Comment payer ?",
-        "a": "50 % lorsque vous acceptez le devis, 50 % à la livraison."
-      },
-      "privacy": {
-        "q": "Que deviennent mes documents ?",
-        "a": "Vos fichiers servent uniquement à votre traduction et sont supprimés six mois après leur envoi."
-      },
-      "otherLanguages": {
-        "q": "Traduisez-vous d'autres langues ?",
-        "a": "Pas pour le moment. Nous certifions des traductions entre le néerlandais, le français, l'anglais et l'espagnol."
-      }
-    },
-    "form": {
-      "title": "Demander un devis",
-      "intro": "Envoyez une copie scannée de votre document. Vous recevez un devis dans les deux jours ouvrables.",
-      "name": "Nom complet",
-      "email": "E-mail",
-      "phone": "Téléphone",
-      "optional": "facultatif",
-      "from": "De",
-      "fromPlaceholder": "Langue source",
-      "to": "Vers",
-      "toPlaceholder": "Langue cible",
-      "documentType": "Type de document",
-      "documentTypePlaceholder": "Choisissez un type de document",
-      "authority": "Autorité destinataire",
-      "authorityPlaceholder": "Par exemple, la commune de Gand ou l'Office des étrangers",
-      "deadline": "Date souhaitée",
-      "files": "Votre document",
-      "filesHint": "PDF, JPG ou PNG. Jusqu'à {maxFiles} fichiers, {maxFileMb} Mo par fichier, {maxTotalMb} Mo au total.",
-      "filesButton": "Choisir des fichiers",
-      "filesRemove": "Retirer {name}",
-      "security": "Vos fichiers sont envoyés via une connexion chiffrée vers un espace de stockage privé. Ils ne sont pas accessibles publiquement, servent uniquement à votre traduction et sont supprimés six mois après leur envoi.",
-      "emailInstead": "Je préfère envoyer mes documents par e-mail",
-      "emailInsteadHint": "Envoyez-les à <mail>{email}</mail> en mentionnant votre nom.",
-      "message": "Message",
-      "messagePlaceholder": "Tout ce que nous devrions savoir, comme le nombre de pages ou un numéro de référence.",
-      "consent": "J'accepte qu'Avilo traite mes données et mes documents pour établir un devis, comme décrit dans la <link>politique de confidentialité</link>.",
-      "submit": "Demander un devis",
-      "uploading": "Envoi des fichiers…",
-      "sending": "Envoi en cours…",
-      "success": "Merci. Nous examinons votre document et vous envoyons un devis dans les deux jours ouvrables.",
-      "errors": {
-        "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
-        "filesRequired": "Ajoutez au moins un fichier, ou choisissez d'envoyer vos documents par e-mail.",
-        "fileType": "{name} n'est pas un fichier PDF, JPG ou PNG.",
-        "fileSize": "{name} dépasse {maxFileMb} Mo.",
-        "totalSize": "Vos fichiers dépassent {maxTotalMb} Mo au total. Envoyez moins de fichiers, ou envoyez-les par e-mail.",
-        "tooMany": "Vous pouvez ajouter jusqu'à {maxFiles} fichiers.",
-        "upload": "Un fichier n'a pas pu être envoyé. Réessayez, ou envoyez vos documents par e-mail.",
-        "generic": "Une erreur s'est produite. Réessayez, ou écrivez-nous à {email}.",
-        "sameLanguage": "Choisissez deux langues différentes."
-      }
-    },
-    "email": {
-      "subject": "Nous avons bien reçu votre demande de traduction",
-      "greeting": "Bonjour {name},",
-      "body": "Merci pour votre demande. Nous examinons votre document et vous envoyons un devis dans les deux jours ouvrables.",
-      "summaryTitle": "Votre demande",
-      "filesCount": "{count, plural, one {# fichier} other {# fichiers}}",
-      "byEmail": "Vous avez choisi d'envoyer vos documents par e-mail. Envoyez-les à {email}.",
-      "reply": "Une question ? Répondez simplement à cet e-mail.",
-      "signoff": "Bien cordialement,",
-      "team": "Avilo Immigration"
-    }
   },
   "privacy": {
     "meta": {

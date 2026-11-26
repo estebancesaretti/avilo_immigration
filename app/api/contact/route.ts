@@ -1,9 +1,34 @@
 import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
+import { getTranslations } from 'next-intl/server'
+import { routing } from '@/i18n/routing'
+import { COUNTRIES, DESTINATIONS, HONEYPOT_FIELD, SERVICES } from '@/lib/contact'
 import { escapeHtml } from '@/lib/html'
+import { clientIp, rateLimit } from '@/lib/rate-limit'
 
-// Only accept strings; trim and cap the length
-const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
+// C0/C1 control characters plus the Unicode line and paragraph separators
+const CONTROL_CHARS = /[\u0000-\u001F\u007F-\u009F\u2028\u2029]/g
+// Same, but keeps tab (\u0009) and newline (\u000A) for multi-line text
+const CONTROL_CHARS_MULTILINE = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u2028\u2029]/g
+
+// Single-line field: only strings, control characters removed, whitespace collapsed, length capped
+const line = (v: unknown, max: number) =>
+  typeof v === 'string' ? v.replace(CONTROL_CHARS, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : ''
+
+// Multi-line field: newlines normalised to \n, other control characters removed
+const text = (v: unknown, max: number) =>
+  typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(CONTROL_CHARS_MULTILINE, '').trim().slice(0, max) : ''
+
+// Same rule as the email field's built-in browser check (WHATWG), with a dot in the domain
+const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/
+
+// "+" and 7 to 15 digits once spaces are removed (E.164 length)
+const PHONE_RE = /^\+\d{7,15}$/
+
+const oneOf = <T extends string>(list: readonly T[], value: string) => (list as readonly string[]).includes(value)
+
+// Characters that would start a query or fragment if left raw in a mailto: address
+const mailtoAddress = (email: string) => email.replace(/[?&#%]/g, (c) => encodeURIComponent(c))
 
 function buildReplyBody(
   fullName: string,
@@ -52,7 +77,7 @@ function buildEmailHtml(
 ) {
   const replyBody = buildReplyBody(fullName, email, phone, nationality, currentResidence, destinationCountry, service, message)
   const replySubject = encodeURIComponent(`Re: Your consultation request | Avilo Immigration`)
-  const mailtoHref = `mailto:${email}?subject=${replySubject}&body=${replyBody}`
+  const mailtoHref = `mailto:${mailtoAddress(email)}?subject=${replySubject}&body=${replyBody}`
 
   const row = (label: string, value: string) => `
     <tr>
@@ -130,35 +155,51 @@ export async function POST(req: Request) {
   try {
     body = await req.json()
   } catch {
-    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
+    body = {}
   }
-  if (!body || typeof body !== 'object') {
-    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
+  if (!body || typeof body !== 'object' || Array.isArray(body)) body = {}
+
+  // Errors go back in the visitor's language; the details stay in the server log
+  const locale = routing.locales.includes(body.locale as never) ? (body.locale as string) : routing.defaultLocale
+  const t = await getTranslations({ locale, namespace: 'contact' })
+  const fail = (status: number, message = t('errorMessage')) => NextResponse.json({ error: message }, { status })
+
+  if (!rateLimit('contact', clientIp(req), 5, 10 * 60 * 1000)) return fail(429)
+
+  // Honeypot filled: pretend it worked and send nothing
+  if (line(body[HONEYPOT_FIELD], 200)) return NextResponse.json({ ok: true })
+
+  const fullName = line(body.fullName, 200)
+  const email = line(body.email, 320)
+  // Spaces removed; the phone widget sends only the country code when left empty
+  const phone = line(body.phone, 40).replace(/\s/g, '').replace(/^\+\d{1,4}$/, '')
+  const nationality = line(body.nationality, 100)
+  const currentResidence = line(body.currentResidence, 100)
+  const destinationCountry = line(body.destinationCountry, 100)
+  const service = line(body.service, 200)
+  const message = text(body.message, 5000)
+
+  // Required on the form: name, email, nationality, residence, message, consent.
+  // Phone, destination and service are optional, so empty passes.
+  const invalid =
+    (!fullName && 'name') ||
+    (!EMAIL_RE.test(email) && 'email') ||
+    (phone && !PHONE_RE.test(phone) && 'phone') ||
+    (!oneOf(COUNTRIES, nationality) && 'nationality') ||
+    (!oneOf(COUNTRIES, currentResidence) && 'currentResidence') ||
+    (destinationCountry && !oneOf(DESTINATIONS, destinationCountry) && 'destinationCountry') ||
+    (service && !oneOf(SERVICES, service) && 'service') ||
+    (!message && 'message') ||
+    (body.consent !== true && 'consent')
+  if (invalid) {
+    console.warn('[contact] rejected: invalid', invalid)
+    return fail(400, invalid === 'email' ? t('invalidEmail') : undefined)
   }
 
-  const fullName = str(body.fullName, 200)
-  const email = str(body.email, 320)
-  const phone = str(body.phone, 40)
-  const nationality = str(body.nationality, 100)
-  const currentResidence = str(body.currentResidence, 100)
-  const destinationCountry = str(body.destinationCountry, 100)
-  const service = str(body.service, 200)
-  const message = str(body.message, 5000)
-  const consent = body.consent
-
-  if (!fullName) {
-    return NextResponse.json({ error: 'Missing name.' }, { status: 400 })
-  }
-
-  // The form requires the privacy consent checkbox; enforce it here too
-  if (consent !== true) {
-    return NextResponse.json({ error: 'Consent is required.' }, { status: 400 })
-  }
-
-  // Email format check
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-  if (!emailRegex.test(email)) {
-    return NextResponse.json({ error: 'Invalid email address.' }, { status: 400 })
+  const to = process.env.CONTACT_EMAIL
+  if (!to || !process.env.RESEND_API_KEY) {
+    console.error('[contact] CONTACT_EMAIL or RESEND_API_KEY is not set')
+    return fail(500)
   }
 
   const html = buildEmailHtml(fullName, email, phone, nationality, currentResidence, destinationCountry, service, message)
@@ -166,14 +207,15 @@ export async function POST(req: Request) {
   const resend = new Resend(process.env.RESEND_API_KEY)
   const { error } = await resend.emails.send({
     from: 'Avilo Contact Form <form-sender@aviloimmigration.com>',
-    to: process.env.CONTACT_EMAIL!,
+    to,
     replyTo: email,
-    subject: `New consultation request from ${fullName.replace(/[\r\n]+/g, ' ')}`,
+    subject: `New consultation request from ${fullName}`,
     html,
   })
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    console.error('[contact] Resend error', error)
+    return fail(500)
   }
 
   return NextResponse.json({ ok: true })

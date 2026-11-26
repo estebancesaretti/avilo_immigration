@@ -2,18 +2,15 @@
 
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Briefcase, Users, GraduationCap, Shield, Languages, Building2, BookOpen, Scale, ChevronDown, MessageCircle, ArrowRight } from 'lucide-react'
+import { Briefcase, Users, GraduationCap, Shield, Building2, BookOpen, Scale, ChevronDown, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
-import { Link as IntlLink } from '@/i18n/navigation'
 import Container from '@/components/Container'
 
-// A card with `href` links to its own page; its `linkKey` labels the link.
-const CARDS: { icon: typeof Briefcase; titleKey: string; descKey: string; href?: string; linkKey?: string }[] = [
+const CARDS: { icon: typeof Briefcase; titleKey: string; descKey: string }[] = [
   { icon: Briefcase,     titleKey: 'card1.title', descKey: 'card1.description' },
   { icon: Users,         titleKey: 'card2.title', descKey: 'card2.description' },
   { icon: GraduationCap, titleKey: 'card3.title', descKey: 'card3.description' },
   { icon: Shield,        titleKey: 'card4.title', descKey: 'card4.description' },
-  { icon: Languages,     titleKey: 'card5.title', descKey: 'card5.description', href: '/sworn-translations', linkKey: 'card5.link' },
   { icon: Building2,     titleKey: 'card6.title', descKey: 'card6.description' },
   { icon: BookOpen,      titleKey: 'card7.title', descKey: 'card7.description' },
   { icon: Scale,         titleKey: 'card8.title', descKey: 'card8.description' },
@@ -50,12 +47,9 @@ export default function Services() {
 
         {/* ── Desktop grid ── */}
         <div className="hidden md:grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.25rem' }}>
-          {CARDS.map(({ icon: Icon, titleKey, descKey, href, linkKey }) => {
-            const Card = href ? IntlLink : 'div'
-            return (
-            <Card
+          {CARDS.map(({ icon: Icon, titleKey, descKey }) => (
+            <div
               key={titleKey}
-              href={href as string}
               style={{
                 backgroundColor: 'var(--color-tint)',
                 borderRadius: 'var(--radius-card)',
@@ -64,8 +58,7 @@ export default function Services() {
                 flexDirection: 'column',
                 gap: '0.875rem',
                 transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                cursor: href ? 'pointer' : 'default',
-                textDecoration: 'none',
+                cursor: 'default',
               }}
               onMouseEnter={(e) => {
                 const el = e.currentTarget
@@ -101,25 +94,16 @@ export default function Services() {
               }}>
                 {t(descKey)}
               </p>
-              {linkKey && (
-                <span style={{
-                  marginTop: 'auto',
-                  display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
-                  fontFamily: 'var(--font-body)', fontSize: '0.875rem', fontWeight: 600,
-                  color: 'var(--color-primary)',
-                }}>
-                  {t(linkKey)}
-                  <ArrowRight size={15} aria-hidden="true" />
-                </span>
-              )}
-            </Card>
-            )
-          })}
+            </div>
+          ))}
+
+          {/* Catch-all box fills the 8th slot */}
+          <CatchAll layout="tile" />
         </div>
 
         {/* ── Mobile accordion ── */}
         <div className="flex flex-col md:hidden" style={{ gap: '0.875rem' }}>
-          {CARDS.map(({ icon: Icon, titleKey, descKey, href, linkKey }, i) => {
+          {CARDS.map(({ icon: Icon, titleKey, descKey }, i) => {
             const isOpen = openIndex === i
             return (
               <div
@@ -187,70 +171,71 @@ export default function Services() {
                   }}>
                     {t(descKey)}
                   </p>
-                  {href && linkKey && (
-                    <IntlLink
-                      href={href}
-                      style={{
-                        display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
-                        margin: '0 1.25rem 1.25rem',
-                        fontFamily: 'var(--font-body)', fontSize: '0.9375rem', fontWeight: 600,
-                        color: 'var(--color-primary)', textDecoration: 'none',
-                      }}
-                    >
-                      {t(linkKey)}
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </IntlLink>
-                  )}
                 </div>
               </div>
             )
           })}
         </div>
 
-        {/* ── Catch-all box ── */}
-        <Link
-          href="#contact"
-          style={{ textDecoration: 'none', display: 'block', marginTop: '1.5rem' }}
-        >
-          <div
-            style={{
-              border: '2px dashed var(--color-primary)',
-              borderRadius: 'var(--radius-card)',
-              padding: '1.5rem 2rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '1.25rem',
-              backgroundColor: 'transparent',
-              transition: 'background-color 0.2s',
-              cursor: 'pointer',
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-tint)' }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent' }}
-          >
-            <MessageCircle size={28} color="var(--color-primary)" style={{ flexShrink: 0 }} />
-            <div>
-              <p style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '1rem',
-                fontWeight: 700,
-                color: 'var(--color-ink)',
-                margin: '0 0 0.25rem',
-              }}>
-                Don&apos;t see your situation here?
-              </p>
-              <p style={{
-                fontFamily: 'var(--font-body)',
-                fontSize: '0.9375rem',
-                color: 'var(--color-muted)',
-                margin: 0,
-              }}>
-                Reach out anyway. We&apos;ll let you know if we can help.
-              </p>
-            </div>
-          </div>
-        </Link>
+        {/* ── Catch-all box (mobile; on desktop it sits in the grid) ── */}
+        <div className="md:hidden">
+          <CatchAll layout="row" />
+        </div>
 
       </Container>
     </section>
+  )
+}
+
+// "Don't see your situation here?" box. On desktop it is the 8th grid tile,
+// laid out like the cards; on mobile it is a full-width row below the accordion.
+function CatchAll({ layout }: { layout: 'tile' | 'row' }) {
+  const tile = layout === 'tile'
+  return (
+    <Link
+      href="#contact"
+      style={{ textDecoration: 'none', display: 'block', ...(tile ? {} : { marginTop: '1.5rem' }) }}
+    >
+      <div
+        style={{
+          border: '2px dashed var(--color-primary)',
+          borderRadius: 'var(--radius-card)',
+          padding: tile ? '1.5rem' : '1.5rem 2rem',
+          display: 'flex',
+          flexDirection: tile ? 'column' : 'row',
+          alignItems: tile ? 'flex-start' : 'center',
+          gap: tile ? '0.875rem' : '1.25rem',
+          height: tile ? '100%' : undefined,
+          boxSizing: 'border-box',
+          backgroundColor: 'transparent',
+          transition: 'background-color 0.2s',
+          cursor: 'pointer',
+        }}
+        onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-tint)' }}
+        onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent' }}
+      >
+        <MessageCircle size={28} color="var(--color-primary)" style={{ flexShrink: 0 }} />
+        <div>
+          <p style={{
+            fontFamily: 'var(--font-heading)',
+            fontSize: '1rem',
+            fontWeight: 700,
+            color: 'var(--color-ink)',
+            margin: tile ? '0 0 0.875rem' : '0 0 0.25rem',
+          }}>
+            Don&apos;t see your situation here?
+          </p>
+          <p style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: tile ? '0.875rem' : '0.9375rem',
+            lineHeight: tile ? 1.65 : undefined,
+            color: 'var(--color-muted)',
+            margin: 0,
+          }}>
+            Reach out anyway. We&apos;ll let you know if we can help.
+          </p>
+        </div>
+      </div>
+    </Link>
   )
 }
