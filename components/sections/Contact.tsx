@@ -9,6 +9,7 @@ import Select from 'react-select'
 import Container from '@/components/Container'
 import { inputStyle, labelStyle, phoneInputProps, selectStyles } from '@/components/formStyles'
 import { COUNTRIES, DESTINATIONS, HONEYPOT_FIELD, SERVICES } from '@/lib/contact'
+import { PUBLIC_EMAIL } from '@/lib/site'
 
 const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ value: c, label: c }))
 const DESTINATION_OPTIONS = DESTINATIONS.map((c) => ({ value: c, label: c }))
@@ -260,8 +261,8 @@ export default function Contact() {
           {/* Direct email note */}
           <p style={{ textAlign: 'center', fontFamily: 'var(--font-body)', fontSize: '0.875rem', color: 'var(--color-muted)', marginTop: '1.5rem' }}>
             {t('directEmail')}{' '}
-            <a href="mailto:info@aviloimmigration.com" style={{ color: 'var(--color-ink)', fontWeight: 600, textDecoration: 'none' }}>
-              info@aviloimmigration.com
+            <a href={`mailto:${PUBLIC_EMAIL}`} style={{ color: 'var(--color-ink)', fontWeight: 600, textDecoration: 'none' }}>
+              {PUBLIC_EMAIL}
             </a>
           </p>
         </div>

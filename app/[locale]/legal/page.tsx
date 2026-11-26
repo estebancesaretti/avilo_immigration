@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Container from '@/components/Container'
+import { PUBLIC_EMAIL } from '@/lib/site'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -38,10 +39,6 @@ export default async function LegalPage({ params }: Props) {
   setRequestLocale(locale)
   const t = await getTranslations('legal')
 
-  // Read at build time (the page is static). If it is not set, the line is left out.
-  const email = process.env.CONTACT_EMAIL?.trim()
-  if (!email) console.warn('[legal] CONTACT_EMAIL is not set; the email line is omitted')
-
   return (
     <>
       <Navbar />
@@ -70,14 +67,12 @@ export default async function LegalPage({ params }: Props) {
               <p style={pStyle}>
                 <Lead>{t('enterpriseNumber.label')}:</Lead> {t('enterpriseNumber.value')}
               </p>
-              {email && (
-                <p style={pStyle}>
-                  <Lead>{t('email.label')}:</Lead>{' '}
-                  <a href={`mailto:${email}`} className="link-ink" style={{ textDecoration: 'underline' }}>
-                    {email}
-                  </a>
-                </p>
-              )}
+              <p style={pStyle}>
+                <Lead>{t('email.label')}:</Lead>{' '}
+                <a href={`mailto:${PUBLIC_EMAIL}`} className="link-ink" style={{ textDecoration: 'underline' }}>
+                  {PUBLIC_EMAIL}
+                </a>
+              </p>
             </section>
           </article>
         </Container>

@@ -82,11 +82,13 @@
   },
   "footer": {
     "links": {
+      "services": "Services",
       "about": "À propos",
+      "contact": "Contact",
       "legal": "Mentions légales",
-      "privacy": "Confidentialité"
+      "privacy": "Politique de confidentialité"
     },
-    "copyright": "© Avilo"
+    "copyright": "© {year} Avilo Immigration"
   },
   "legal": {
     "meta": {

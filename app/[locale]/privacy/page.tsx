@@ -6,12 +6,11 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Container from '@/components/Container'
 import { Link } from '@/i18n/navigation'
+import { PUBLIC_EMAIL } from '@/lib/site'
 
 type Props = {
   params: Promise<{ locale: string }>
 }
-
-const CONTACT_EMAIL = 'info@aviloimmigration.com'
 
 const h2Style: React.CSSProperties = {
   fontFamily: 'var(--font-heading)',
@@ -42,8 +41,8 @@ const listStyle: React.CSSProperties = {
 const sectionStyle: React.CSSProperties = { marginTop: '3rem' }
 
 const Email = () => (
-  <a href={`mailto:${CONTACT_EMAIL}`} className="link-ink" style={{ textDecoration: 'underline' }}>
-    {CONTACT_EMAIL}
+  <a href={`mailto:${PUBLIC_EMAIL}`} className="link-ink" style={{ textDecoration: 'underline' }}>
+    {PUBLIC_EMAIL}
   </a>
 )
 

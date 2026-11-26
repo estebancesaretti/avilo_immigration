@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { COUNTRIES, DESTINATIONS, HONEYPOT_FIELD, SERVICES } from '@/lib/contact'
 import { escapeHtml } from '@/lib/html'
+import { PUBLIC_EMAIL } from '@/lib/site'
 import { clientIp, rateLimit } from '@/lib/rate-limit'
 
 // C0/C1 control characters plus the Unicode line and paragraph separators
@@ -59,7 +60,7 @@ function buildReplyBody(
     '',
     'Best regards,',
     'Avilo Immigration Team',
-    'info@aviloimmigration.com',
+    PUBLIC_EMAIL,
   ].filter((l) => l !== undefined)
 
   return encodeURIComponent(lines.join('\n'))
@@ -139,7 +140,7 @@ function buildEmailHtml(
         <!-- Footer -->
         <tr><td style="text-align:center;padding:24px 0 8px;">
           <p style="margin:0;font-size:11px;color:#9ca3af;font-family:Arial,sans-serif;">
-            Avilo Immigration &middot; info@aviloimmigration.com
+            Avilo Immigration &middot; ${PUBLIC_EMAIL}
           </p>
         </td></tr>
 

@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Link as IntlLink } from '@/i18n/navigation'
 import Container from '@/components/Container'
+import Copyright from '@/components/Copyright'
 
 export default function Footer() {
   const t = useTranslations('footer')
@@ -45,6 +46,8 @@ export default function Footer() {
             }}
           >
             {[
+              { href: '/#services', label: t('links.services') },
+              { href: '/#contact', label: t('links.contact') },
               { href: '/legal', label: t('links.legal') },
               { href: '/privacy', label: t('links.privacy') },
             ].map((link) => (
@@ -76,7 +79,7 @@ export default function Footer() {
             lineHeight: 1.6,
           }}
         >
-          <p style={{ margin: 0 }}>{t('copyright')}</p>
+          <Copyright />
         </div>
       </Container>
     </footer>
