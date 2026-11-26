@@ -136,13 +136,34 @@
   },
   "footer": {
     "links": {
-      "services": "Services",
       "about": "About",
-      "contact": "Contact",
-      "privacy": "Privacy Policy"
+      "legal": "Legal notice",
+      "privacy": "Privacy"
     },
-    "copyright": "© 2026 Avilo Immigration",
-    "legal": "Avilo is a trade name of Chiltepin BV · Einde Were 274 bus 302, 9000 Ghent · BE 1007.754.576"
+    "copyright": "© Avilo"
+  },
+  "legal": {
+    "meta": {
+      "title": "Legal notice | Avilo Immigration",
+      "description": "Company details of Chiltepin BV, which operates Avilo Immigration."
+    },
+    "title": "Legal notice",
+    "tradeName": "Avilo is a trade name of Chiltepin BV.",
+    "company": {
+      "label": "Company",
+      "value": "Chiltepin BV"
+    },
+    "address": {
+      "label": "Registered office",
+      "value": "Einde Were 274 bus 302, 9000 Ghent, Belgium"
+    },
+    "enterpriseNumber": {
+      "label": "Enterprise and VAT number",
+      "value": "BE 1007.754.576"
+    },
+    "email": {
+      "label": "Email"
+    }
   },
   "privacy": {
     "meta": {

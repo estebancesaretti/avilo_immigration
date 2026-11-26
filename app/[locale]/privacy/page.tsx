@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Container from '@/components/Container'
+import { Link } from '@/i18n/navigation'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -89,7 +90,8 @@ export default async function PrivacyPage({ params }: Props) {
             <section style={sectionStyle}>
               <h2 style={h2Style}>1. Who we are</h2>
               <p style={pStyle}>
-                Avilo Immigration is a trade name of Chiltepin BV, a Belgian private limited company (besloten vennootschap), registered under company number 1007.754.576, with its registered office at Einde Were 274 bus 302, 9000 Ghent, Belgium (&ldquo;Avilo&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). Chiltepin BV is the data controller for the personal data described in this policy.
+                Avilo Immigration is a trade name of Chiltepin BV, a Belgian private limited company (besloten vennootschap) (&ldquo;Avilo&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). Chiltepin BV is the data controller for the personal data described in this policy. Company details are in our{' '}
+                <Link href="/legal" className="link-ink" style={{ textDecoration: 'underline' }}>legal notice</Link>.
               </p>
               <p style={pStyle}>
                 For any privacy question or request, contact us at <Email />.

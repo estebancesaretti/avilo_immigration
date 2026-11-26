@@ -82,13 +82,34 @@
   },
   "footer": {
     "links": {
-      "services": "Servicios",
       "about": "Nosotros",
-      "contact": "Contacto",
-      "privacy": "Política de privacidad"
+      "legal": "Aviso legal",
+      "privacy": "Privacidad"
     },
-    "copyright": "© 2025 Avilo Immigration",
-    "legal": "Avilo es un nombre comercial de Chiltepin BV · Einde Were 274 bus 302, 9000 Gante · BE 1007.754.576"
+    "copyright": "© Avilo"
+  },
+  "legal": {
+    "meta": {
+      "title": "Aviso legal | Avilo Immigration",
+      "description": "Datos de Chiltepin BV, la empresa que gestiona Avilo Immigration."
+    },
+    "title": "Aviso legal",
+    "tradeName": "Avilo es un nombre comercial de Chiltepin BV.",
+    "company": {
+      "label": "Empresa",
+      "value": "Chiltepin BV"
+    },
+    "address": {
+      "label": "Domicilio social",
+      "value": "Einde Were 274 bus 302, 9000 Gante, Bélgica"
+    },
+    "enterpriseNumber": {
+      "label": "Número de empresa e IVA",
+      "value": "BE 1007.754.576"
+    },
+    "email": {
+      "label": "Correo electrónico"
+    }
   },
   "privacy": {
     "meta": {

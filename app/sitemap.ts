@@ -5,6 +5,7 @@ import { SITE_URL, languageAlternates, localizedPath } from '@/i18n/seo'
 const PAGES = [
   { path: '/', priority: 1 },
   { path: '/privacy', priority: 0.3 },
+  { path: '/legal', priority: 0.3 },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

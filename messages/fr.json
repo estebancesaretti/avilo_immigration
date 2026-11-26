@@ -82,13 +82,34 @@
   },
   "footer": {
     "links": {
-      "services": "Services",
       "about": "À propos",
-      "contact": "Contact",
-      "privacy": "Politique de confidentialité"
+      "legal": "Mentions légales",
+      "privacy": "Confidentialité"
     },
-    "copyright": "© 2025 Avilo Immigration",
-    "legal": "Avilo est un nom commercial de Chiltepin BV · Einde Were 274 bus 302, 9000 Gand · BE 1007.754.576"
+    "copyright": "© Avilo"
+  },
+  "legal": {
+    "meta": {
+      "title": "Mentions légales | Avilo Immigration",
+      "description": "Coordonnées de Chiltepin BV, la société qui exploite Avilo Immigration."
+    },
+    "title": "Mentions légales",
+    "tradeName": "Avilo est un nom commercial de Chiltepin BV.",
+    "company": {
+      "label": "Société",
+      "value": "Chiltepin BV"
+    },
+    "address": {
+      "label": "Siège social",
+      "value": "Einde Were 274 bus 302, 9000 Gand, Belgique"
+    },
+    "enterpriseNumber": {
+      "label": "Numéro d'entreprise et de TVA",
+      "value": "BE 1007.754.576"
+    },
+    "email": {
+      "label": "E-mail"
+    }
   },
   "privacy": {
     "meta": {

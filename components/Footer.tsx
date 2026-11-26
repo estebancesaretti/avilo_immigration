@@ -45,8 +45,7 @@ export default function Footer() {
             }}
           >
             {[
-              { href: '/#services', label: t('links.services') },
-              { href: '/#contact', label: t('links.contact') },
+              { href: '/legal', label: t('links.legal') },
               { href: '/privacy', label: t('links.privacy') },
             ].map((link) => (
               <IntlLink
@@ -78,7 +77,6 @@ export default function Footer() {
           }}
         >
           <p style={{ margin: 0 }}>{t('copyright')}</p>
-          <p style={{ margin: 0 }}>{t('legal')}</p>
         </div>
       </Container>
     </footer>

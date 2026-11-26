@@ -82,13 +82,34 @@
   },
   "footer": {
     "links": {
-      "services": "Diensten",
       "about": "Over ons",
-      "contact": "Contact",
-      "privacy": "Privacybeleid"
+      "legal": "Wettelijke vermeldingen",
+      "privacy": "Privacy"
     },
-    "copyright": "© 2025 Avilo Immigration",
-    "legal": "Avilo is een handelsnaam van Chiltepin BV · Einde Were 274 bus 302, 9000 Gent · BE 1007.754.576"
+    "copyright": "© Avilo"
+  },
+  "legal": {
+    "meta": {
+      "title": "Wettelijke vermeldingen | Avilo Immigration",
+      "description": "Bedrijfsgegevens van Chiltepin BV, de onderneming achter Avilo Immigration."
+    },
+    "title": "Wettelijke vermeldingen",
+    "tradeName": "Avilo is een handelsnaam van Chiltepin BV.",
+    "company": {
+      "label": "Onderneming",
+      "value": "Chiltepin BV"
+    },
+    "address": {
+      "label": "Maatschappelijke zetel",
+      "value": "Einde Were 274 bus 302, 9000 Gent, België"
+    },
+    "enterpriseNumber": {
+      "label": "Ondernemings- en btw-nummer",
+      "value": "BE 1007.754.576"
+    },
+    "email": {
+      "label": "E-mail"
+    }
   },
   "privacy": {
     "meta": {
